@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnerFrame | El Despertar del Sistema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onkeydown="handleEnter(event)">
+
+<div id="tv-off">
+    <div id="crt-dots" class="hidden-dots">
+        <span>.</span><span>.</span><span>.</span>
+    </div>
+</div>
+<div class="scanline"></div>
+
+<div class="container">
+    <header id="main-header">
+        <img src="assets/INNERFRAME.png" class="logo-img" alt="Logo InnerFrame">
+        <p class="branding">CONSTRUYENDO SISTEMAS</p>
+    </header>
+
+    <section id="phase-loading" class="panel active">
+        <div class="loading-bar-wrapper">
+            <div class="loading-bar-drawing">
+                <div id="loading-bar-fill" class="loading-bar-fill"></div>
+            </div>
+            <p id="loading-text" class="matrix-text">Sincronizando Realidad...</p>
+        </div>
+        <div id="press-enter" class="press-enter hidden">PULSA [ENTER] PARA DESPERTAR</div>
+    </section>
+
+    <section id="phase-void" class="panel hidden"></section>
+
+    <section id="phase-manifesto" class="panel hidden manifesto-container">
+        <div id="manifesto-content" class="manifesto-text"></div>
+        <button class="onboarding-btn hidden" id="manifesto-btn" onclick="showCalculator()">MAPEAR MIS ENGRANAJES →</button>
+    </section>
+
+    <section id="phase-calculator" class="panel hidden">
+        <div id="calc-inputs" class="terminal-style">
+            <h1 class="terminal-header">DATA_INPUT_SYSTEM [v6.0]</h1>
+            <div class="field">
+                <label>[01] ENERGÍA MENSUAL (INGRESOS €)</label>
+                <input type="number" id="income" placeholder="0.00 €">
+            </div>
+            <div class="field">
+                <label>[02] TRIBUTOS FIJOS (GASTOS FIJOS €)</label>
+                <input type="number" id="expenses" placeholder="0.00 €">
+            </div>
+            <div class="field">
+                <label>[03] FUGAS DEL SISTEMA (OCIO/VARIOS €)</label>
+                <input type="number" id="leaks" placeholder="0.00 €">
+            </div>
+            <div class="field">
+                <label>[04] TIEMPO VENDIDO (HORAS TRABAJADAS/MES)</label>
+                <input type="number" id="hours" value="160">
+            </div>
+            <button class="onboarding-btn btn-glitch" onclick="triggerTVImpact()">EJECUTAR DIAGNÓSTICO</button>
+        </div>
+
+        <div id="result-box" class="hidden">
+            <h2 id="diagnosis-title">SISTEMA IDENTIFICADO</h2>
+            <div id="result-value" class="big-num">0€</div>
+            <div class="stats-grid">
+                <div class="stat-card"><span class="s-label">FUGA DE VIDA</span><span id="life-leak" class="s-val">0%</span></div>
+                <div class="stat-card"><span class="s-label">AÑOS DE ESCLAVITUD</span><span id="years-lost" class="s-val">0</span></div>
+            </div>
+            <div class="dark-insight"><p id="mind-blown"></p></div>
+            <div class="lead-capture">
+                <p class="urgency-text">ACCESO RESTRINGIDO. QUEDAN POCAS PLAZAS.</p>
+                <input type="email" id="user-email" placeholder="TU_EMAIL@SYSTEM.COM">
+                <button id="cta-btn" class="cta-button" onclick="validateLead(event)">SALIR DEL SISTEMA →</button>
+                <p class="disclaimer">EL TIEMPO NO SE RECUPERA. EL DINERO SÍ.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
