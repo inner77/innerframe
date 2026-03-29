@@ -1,139 +1,164 @@
-let canEnter = false;
-const GUMROAD_URL = "https://innerframe0.gumroad.com"; 
+let shadowCanEnter = false;
+const GUMROAD_URL = "https://innerframe0.gumroad.com/";
+const BREVO_URL = "https://9c17414f.sibforms.com/serve/MUIFANXGvB-7__hSRUB9xf7mK2uDXCdUA5i3M1yUAfDqwLt9meznMOAHgPi9eai1XNwhlcArsd2dPrLa0y-FfU4UViIBotxxeTu1PJNkcnHflfx2LmOPkcjrTb12rSSQ--OglazYsEFJb98z-26Nj_v2N00qkuT2HOnieImGc4RSvq-D0NTNzwaK33mYdna7OxsUPMdmBM2ig9_O6g==";
 
+// 1. SECUENCIA DE CARGA (7.2s)
 window.onload = () => {
-    // BARRA HORIZONTAL (WIDTH)
-    setTimeout(() => document.getElementById("loading-bar-fill").style.width = "100%", 100);
+    setTimeout(() => { document.getElementById("loading-bar-fill").style.width = "100%"; }, 100);
     setTimeout(() => {
-        document.getElementById("loading-text").innerText = "SISTEMA SINCRONIZADO";
+        document.getElementById("loading-text").innerText = "SISTEMA_OPERATIVO_LISTO";
         document.getElementById("press-enter").classList.remove("hidden");
-        canEnter = true;
-    }, 6500); 
+        shadowCanEnter = true;
+    }, 7200);
 };
 
-function handleEnter(e) {
-    if (e.key === "Enter" && canEnter) {
-        canEnter = false;
-        runVoidEffect();
-    }
-}
+function handleEnter(e) { if (e.key === "Enter" && shadowCanEnter) startSystem(); }
+function handleTap() { if (shadowCanEnter) startSystem(); }
 
-function runVoidEffect() {
+// 2. LLUVIA MATRIX REAL (Canvas)
+function startSystem() {
+    shadowCanEnter = false;
     document.getElementById("phase-loading").classList.add("hidden");
     const voidP = document.getElementById("phase-void");
     voidP.classList.remove("hidden");
-    
-    const cityStr = ["████", " | | ", "[_][_]", " # # ", "░▓▒░"];
-    for(let i=0; i<85; i++) {
-        setTimeout(() => {
-            let g = document.createElement("div");
-            let isMatrix = Math.random() > 0.3;
-            g.className = isMatrix ? "matrix-code" : "dark-city-structure";
-            g.innerText = isMatrix ? (Math.random()>0.5?"0":"1") : cityStr[Math.floor(Math.random()*cityStr.length)];
-            g.style.left = Math.random() * 100 + "vw";
-            g.style.top = "-50px";
-            voidP.appendChild(g);
-        }, i * 80);
+
+    const canvas = document.getElementById("matrix-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const letters = "0101010101010101ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f0";
+        ctx.font = fontSize + "px monospace";
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
     }
+    let matrixInterval = setInterval(drawMatrix, 33);
 
     setTimeout(() => {
+        clearInterval(matrixInterval);
         voidP.style.opacity = "0";
         setTimeout(() => {
             voidP.classList.add("hidden");
             showManifesto();
-        }, 1500);
-    }, 6500);
+        }, 1000);
+    }, 7000);
 }
 
+// 3. MANIFIESTO LENTO (250ms)
 function showManifesto() {
     document.getElementById("main-header").classList.remove("hidden");
     const p = document.getElementById("phase-manifesto");
     p.classList.remove("hidden");
-    const txt = `El sistema en el que vives no ha sido diseñado por ti. No eres el dueño de tu dinero, eres el combustible de una máquina ajena. Estás vendiendo tu vida para pagar tributos. Es hora de dejar de sobrevivir y empezar a construir.`;
-    
+    const txt = "No eres el dueño de tu dinero, eres el combustible de una máquina ajena. Estás vendiendo tu vida para pagar tributos. Tu sistema tiene fugas y te estás desangrando. El tiempo es el único activo no renovable.";
     let words = txt.split(" "), i = 0;
-    // TIEMPO CORREGIDO A 350ms
+    const content = document.getElementById("manifesto-content");
+    content.innerHTML = "";
+    
     let timer = setInterval(() => {
-        if(i < words.length) { 
-            document.getElementById("manifesto-content").innerHTML += words[i++] + " "; 
-        } else { 
-            clearInterval(timer); 
-            setTimeout(() => { document.getElementById("manifesto-btn").classList.remove("hidden"); }, 1200);
+        if(i < words.length) {
+            content.innerHTML += words[i++] + " ";
+        } else {
+            clearInterval(timer);
+            document.getElementById("manifesto-btn").classList.remove("hidden");
         }
-    }, 350);
+    }, 400); 
 }
 
 function showCalculator() {
     document.getElementById("phase-manifesto").classList.add("hidden");
     document.getElementById("phase-calculator").classList.remove("hidden");
-    document.getElementById("income").focus(); 
 }
 
-function triggerTVImpact() {
-    const tv = document.getElementById("tv-off");
-    const dots = document.getElementById("crt-dots");
+// 4. DIAGNÓSTICO ESTRUCTURAL (5 Segundos de tensión)
+function preImpactSequence() {
+    const btn = document.getElementById("calc-trigger-btn");
+    btn.disabled = true;
+    let dots = 0;
     
-    tv.classList.add("tv-shutdown");
+    let loadingTimer = setInterval(() => {
+        dots++;
+        btn.innerText = "CALCULANDO DAÑO ESTRUCTURAL" + ".".repeat(dots % 4);
+    }, 500);
 
     setTimeout(() => {
-        tv.classList.remove("tv-shutdown");
-        tv.style.background = "black";
-        tv.style.display = "flex";
-        dots.classList.remove("hidden-dots"); 
-    }, 700); 
-
-    // 3 SEGUNDOS DE OSCURIDAD + PUNTOS
-    setTimeout(() => {
-        calculateData();
-        tv.style.display = "none";
-        dots.classList.add("hidden-dots");
-        tv.style.background = "#fff";
-
-        document.getElementById("calc-inputs").classList.add("hidden");
-        document.getElementById("result-box").classList.remove("hidden");
-        setTimeout(() => { document.getElementById("result-value").style.transform = "scale(1.2)"; }, 200);
-    }, 3700); 
+        clearInterval(loadingTimer);
+        const tv = document.getElementById("tv-off");
+        tv.classList.add("tv-shutdown");
+        setTimeout(() => {
+            tv.classList.remove("tv-shutdown");
+            tv.style.display = "none";
+            document.getElementById("calc-inputs").classList.add("hidden");
+            document.getElementById("result-box").classList.remove("hidden");
+            calculateData();
+        }, 800);
+    }, 5000); 
 }
 
 function calculateData() {
-    const inc = parseFloat(document.getElementById("income").value) || 0;
+    const inc = parseFloat(document.getElementById("income").value) || 1;
     const exp = parseFloat(document.getElementById("expenses").value) || 0;
     const lks = parseFloat(document.getElementById("leaks").value) || 0;
+    
     const totalExp = exp + lks;
-
-    const leak = (totalExp / inc) * 100;
-    const yrs = (leak * 0.4).toFixed(1);
+    const leakPct = (totalExp / inc) * 100;
+    
+    // Cálculo de horas: Proporción de tus gastos sobre tus ingresos aplicada a 160h laborales
+    const hoursLost = ((totalExp / inc) * 160).toFixed(0); 
+    const years = (leakPct * 0.45).toFixed(1);
 
     document.getElementById("result-value").innerText = (inc - totalExp).toFixed(0) + "€";
-    document.getElementById("life-leak").innerText = leak.toFixed(1) + "%";
-    document.getElementById("years-lost").innerText = yrs;
+    document.getElementById("life-leak").innerText = leakPct.toFixed(1) + "%";
+    document.getElementById("hours-lost").innerText = hoursLost + "h";
+    document.getElementById("years-lost").innerText = years + " AÑOS";
 
-    if (leak > 70) {
-        document.body.style.background = "#250000";
-        document.getElementById("diagnosis-title").innerText = "ESTADO: ESCLAVITUD TOTAL";
-        document.getElementById("mind-blown").innerHTML = `Tu vida se drena. Dedicarás <strong>${yrs} años</strong> de tu existencia solo a pagar facturas.`;
-    } else {
-        document.body.style.background = "#050505";
-        document.getElementById("diagnosis-title").innerText = "ESTADO: SISTEMA INEFICIENTE";
-        document.getElementById("mind-blown").innerText = "Tu energía no es tuya. El sistema te está consumiendo.";
+    if (leakPct > 70) {
+        document.body.classList.add("critical-state");
+        document.getElementById("years-lost-card").classList.add("critical-border");
     }
 }
 
-async function validateLead(e) {
+// 5. REGISTRO INVISIBLE + TICK + GUMROAD
+function validateAndSubmit(e) {
     e.preventDefault();
     const email = document.getElementById("user-email").value;
-    if (!email.includes("@")) return alert("EMAIL REQUERIDO");
+    if(!email.includes("@")) return alert("ERROR: IDENTIFICACIÓN REQUERIDA");
 
-    const btn = document.getElementById("cta-btn");
-    btn.innerText = "SALIENDO DE LA MATRIX...";
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.innerText = "SINCRO_EN_CURSO...";
+
+    // Enviar a través del iframe oculto en el HTML
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = BREVO_URL;
+    form.target = "hidden_iframe"; 
     
-    try {
-        await fetch("https://formspree.io/f/xlgorewg", {
-            method: "POST",
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email })
-        });
-        btn.innerText = "BIENVENIDO AL SISTEMA.";
-        setTimeout(() => { window.location.href = GUMROAD_URL; }, 1800);
-    } catch (e) { window.location.href = GUMROAD_URL; }
+    const inp = document.createElement('input');
+    inp.name = 'EMAIL'; 
+    inp.value = email; 
+    form.appendChild(inp);
+    
+    document.body.appendChild(form);
+    form.submit();
+
+    // Feedback visual y redirección
+    setTimeout(() => {
+        document.getElementById("form-content").classList.add("hidden");
+        document.getElementById("brevo-status").classList.remove("hidden");
+        
+        setTimeout(() => {
+            window.location.href = GUMROAD_URL;
+        }, 2000);
+    }, 1500);
 }

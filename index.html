@@ -2,81 +2,108 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InnerFrame | El Despertar del Sistema</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>InnerFrame | Resource Audit v8.0</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body onkeydown="handleEnter(event)">
+<body onkeydown="handleEnter(event)" onclick="handleTap()">
 
-<div id="tv-off">
-    <div id="crt-dots" class="hidden-dots">
-        <span>.</span><span>.</span><span>.</span>
-    </div>
-</div>
+<div id="tv-off"></div>
+<div id="blood-overlay"></div>
 <div class="scanline"></div>
 
 <div class="container">
-    <header id="main-header">
+    <header id="main-header" class="hidden">
         <img src="assets/INNERFRAME.png" class="logo-img" alt="Logo InnerFrame">
-        <p class="branding">CONSTRUYENDO SISTEMAS</p>
+        <p class="branding">SISTEMAS_DE_CONTROL</p>
     </header>
 
     <section id="phase-loading" class="panel active">
-        <div class="loading-bar-wrapper">
-            <div class="loading-bar-drawing">
-                <div id="loading-bar-fill" class="loading-bar-fill"></div>
-            </div>
-            <p id="loading-text" class="matrix-text">Sincronizando Realidad...</p>
+        <div class="logo-container">
+            <img src="assets/INNERFRAME.png" class="logo-loading" alt="Logo InnerFrame">
         </div>
-        <div id="press-enter" class="press-enter hidden">PULSA [ENTER] PARA DESPERTAR</div>
+        <div class="loading-bar-drawing">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <p id="loading-text" class="matrix-text">INICIALIZANDO_NÚCLEO<span class="dot-flicker">...</span></p>
+        
+        <div id="press-enter" class="press-enter flicker hidden">
+            [ PULSAR PARA ACCEDER ]
+        </div>
     </section>
 
-    <section id="phase-void" class="panel hidden"></section>
+    <section id="phase-void" class="panel hidden">
+        <canvas id="matrix-canvas"></canvas>
+    </section>
 
-    <section id="phase-manifesto" class="panel hidden manifesto-container">
+    <section id="phase-manifesto" class="panel hidden">
         <div id="manifesto-content" class="manifesto-text"></div>
-        <button class="onboarding-btn hidden" id="manifesto-btn" onclick="showCalculator()">MAPEAR MIS ENGRANAJES →</button>
+        <button class="onboarding-btn hidden" id="manifesto-btn" onclick="showCalculator()">
+            INICIAR MAPEO DE RECURSOS →
+        </button>
     </section>
 
     <section id="phase-calculator" class="panel hidden">
         <div id="calc-inputs" class="terminal-style">
-            <h1 class="terminal-header">DATA_INPUT_SYSTEM [v6.0]</h1>
+            <h1 class="terminal-header">CORE_RESOURCE_MONITOR_[v8.0]</h1>
+            
             <div class="field">
-                <label>[01] ENERGÍA MENSUAL (INGRESOS €)</label>
-                <input type="number" id="income" placeholder="0.00 €">
+                <label>[01] FLUJO DE ENERGÍA MENSUAL (€)</label>
+                <input type="number" id="income" placeholder="0.00" inputmode="decimal">
             </div>
+            
             <div class="field">
-                <label>[02] TRIBUTOS FIJOS (GASTOS FIJOS €)</label>
-                <input type="number" id="expenses" placeholder="0.00 €">
+                <label>[02] TRIBUTOS Y MANTENIMIENTO (€)</label>
+                <input type="number" id="expenses" placeholder="0.00" inputmode="decimal">
             </div>
+            
             <div class="field">
-                <label>[03] FUGAS DEL SISTEMA (OCIO/VARIOS €)</label>
-                <input type="number" id="leaks" placeholder="0.00 €">
+                <label>[03] FUGAS NO CONTROLADAS (€)</label>
+                <input type="number" id="leaks" placeholder="0.00" inputmode="decimal">
             </div>
-            <div class="field">
-                <label>[04] TIEMPO VENDIDO (HORAS TRABAJADAS/MES)</label>
-                <input type="number" id="hours" value="160">
-            </div>
-            <button class="onboarding-btn btn-glitch" onclick="triggerTVImpact()">EJECUTAR DIAGNÓSTICO</button>
+            
+            <button id="calc-trigger-btn" class="onboarding-btn" onclick="preImpactSequence()">
+                EJECUTAR DIAGNÓSTICO ESTRUCTURAL
+            </button>
         </div>
 
         <div id="result-box" class="hidden">
-            <h2 id="diagnosis-title">SISTEMA IDENTIFICADO</h2>
+            <p class="res-title">ANÁLISIS DE COLAPSO FINALIZADO</p>
             <div id="result-value" class="big-num">0€</div>
+            
             <div class="stats-grid">
-                <div class="stat-card"><span class="s-label">FUGA DE VIDA</span><span id="life-leak" class="s-val">0%</span></div>
-                <div class="stat-card"><span class="s-label">AÑOS DE ESCLAVITUD</span><span id="years-lost" class="s-val">0</span></div>
+                <div class="stat-card">
+                    <span>ÍNDICE DE FUGA</span>
+                    <span id="life-leak" class="s-val">0%</span>
+                </div>
+                <div class="stat-card">
+                    <span>TIEMPO EXTRAÍDO (HORAS/MES)</span>
+                    <span id="hours-lost" class="s-val">0h</span>
+                </div>
+                <div id="years-lost-card" class="stat-card" style="grid-column: span 2;">
+                    <span>EXPECTATIVA DE ESCLAVITUD</span>
+                    <span id="years-lost" class="s-val">0 AÑOS</span>
+                </div>
             </div>
-            <div class="dark-insight"><p id="mind-blown"></p></div>
-            <div class="lead-capture">
-                <p class="urgency-text">ACCESO RESTRINGIDO. QUEDAN POCAS PLAZAS.</p>
-                <input type="email" id="user-email" placeholder="TU_EMAIL@SYSTEM.COM">
-                <button id="cta-btn" class="cta-button" onclick="validateLead(event)">SALIR DEL SISTEMA →</button>
-                <p class="disclaimer">EL TIEMPO NO SE RECUPERA. EL DINERO SÍ.</p>
+            
+            <div class="lead-box">
+                <div id="brevo-status" class="hidden">
+                    ✅ REGISTRO COMPLETADO... REDIRIGIENDO AL PROTOCOLO
+                </div>
+                
+                <div id="form-content">
+                    <p class="gift-txt">🎁 PROTOCOLO_0: DISPONIBLE PARA DESCARGA</p>
+                    <input type="email" id="user-email" placeholder="USER_AUTH@SYSTEM.COM" required>
+                    <button id="submit-btn" class="cta-button" onclick="validateAndSubmit(event)">
+                        SINCRONIZAR Y ACCEDER →
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 </div>
+
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
 <script src="script.js"></script>
 </body>
